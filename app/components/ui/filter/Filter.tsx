@@ -1,18 +1,15 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 
-const Filter = () => {
+type FilterProps = {
+  categories: string[]; // categories from API
+  onSelectCategory?: (category: string) => void; // callback when user selects
+};
+
+const Filter: React.FC<FilterProps> = ({ categories, onSelectCategory }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All Category");
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const categories = [
-    "All Category",
-    "Electronics",
-    "Clothing",
-    "Home & Garden",
-    "Sports",
-  ];
 
   // Close dropdown if click outside
   useEffect(() => {
@@ -29,6 +26,12 @@ const Filter = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  const handleSelect = (cat: string) => {
+    setActiveFilter(cat);
+    setIsOpen(false);
+    onSelectCategory?.(cat); // notify parent
+  };
 
   return (
     <div ref={dropdownRef} className="w-full md:w-40 relative">
@@ -88,10 +91,7 @@ const Filter = () => {
                 className={`cursor-pointer flex justify-between items-center px-2 py-1 rounded hover:bg-gray-200 ${
                   activeFilter === cat ? "bg-gray-300 font-medium" : ""
                 }`}
-                onClick={() => {
-                  setActiveFilter(cat);
-                  setIsOpen(false);
-                }}
+                onClick={() => handleSelect(cat)}
               >
                 {cat}
                 {activeFilter === cat && (

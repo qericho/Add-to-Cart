@@ -1,12 +1,18 @@
+"use client";
+import { useCartStore } from "@/store/cartStore";
+
 const Nav = () => {
+  const toggleCart = useCartStore((s) => s.toggleCart);
+  const uniqueItemsCount = useCartStore((s) => s.items.length);
+
   return (
     <nav className="w-full border-b-gray-400 border shadow-sm py-4">
       <div className="w-full h-full flex items-center justify-between px-5 md:px-20 xl:px-50">
         <h1 className="text-xl">Ecommerce</h1>
 
         <button
-          className="flex items-center justify-between px-2 py-1
-         border-gray-200 border w-18 rounded-lg text-xs cursor-pointer"
+          onClick={toggleCart}
+          className="flex items-center justify-between px-2 py-1 relative border-gray-200 border w-18 rounded-lg text-xs cursor-pointer"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -23,6 +29,11 @@ const Nav = () => {
             />
           </svg>
           Cart
+          {uniqueItemsCount > 0 && (
+            <span className="absolute top-[-10] right-[-10] flex size-3 items-center justify-center rounded-full bg-red-500 p-2 text-xs text-white">
+              {uniqueItemsCount}
+            </span>
+          )}
         </button>
       </div>
     </nav>
